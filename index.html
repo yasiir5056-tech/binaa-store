@@ -7,22 +7,25 @@
   <title>بِناء | متجر أصول Roblox</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: #0c1511;
       color: #f5f7f5;
       font-family: Tahoma, Arial, sans-serif;
     }
     header {
-      height: 78px;
-      padding: 0 8%;
+      min-height: 78px;
+      padding: 15px 8%;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
       border-bottom: 1px solid #26362e;
     }
     .logo { font-size: 29px; font-weight: bold; color: #55bd80; }
-    nav { display: flex; gap: 25px; }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
     nav a { color: #d6e0d9; text-decoration: none; }
+    nav a:hover { color: #65d18e; }
     .hero {
       padding: 100px 8%;
       text-align: center;
@@ -38,7 +41,9 @@
       padding: 14px 32px;
       border-radius: 9px;
       text-decoration: none;
+      transition: .2s;
     }
+    .btn:hover { background: #35945d; }
     .section { padding: 65px 8%; }
     .section h2 { font-size: 30px; margin-bottom: 30px; }
     .products {
@@ -51,6 +56,11 @@
       border: 1px solid #2b4032;
       border-radius: 14px;
       padding: 22px;
+      transition: .2s;
+    }
+    .product:hover {
+      border-color: #55bd80;
+      transform: translateY(-4px);
     }
     .product .picture {
       height: 145px;
@@ -63,6 +73,30 @@
     }
     .product p { color: #aebdb3; margin: 12px 0; line-height: 1.8; }
     .price { color: #65d18e; font-weight: bold; }
+    .product-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #65d18e;
+      text-decoration: none;
+    }
+    .product-link:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block;
+      color: #65d18e;
+      background: #203d2c;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .details {
+      background: #142019;
+      border: 1px solid #2b4032;
+      border-radius: 14px;
+      padding: 28px;
+      line-height: 2;
+    }
+    .details p { color: #bdc9c0; margin: 12px 0; }
     footer {
       padding: 30px;
       text-align: center;
@@ -70,14 +104,15 @@
       color: #9aaba0;
     }
     @media(max-width:600px) {
-      header { padding: 0 5%; }
-      nav { gap: 10px; font-size: 12px; }
+      header { padding: 18px 5%; flex-direction: column; }
+      nav { gap: 15px; font-size: 13px; justify-content: center; }
       .hero { padding: 75px 5%; }
       .section { padding: 45px 5%; }
     }
   </style>
 </head>
 <body>
+
   <header>
     <div class="logo">بِناء.</div>
     <nav>
@@ -99,24 +134,53 @@
   <section class="section" id="store">
     <h2>منتجاتنا</h2>
     <div class="products">
+
       <div class="product">
-        <div class="picture">🏙️</div>
-        <h3>بيئات ومباني</h3>
-        <p>أصول جاهزة لمشاريع Roblox.</p>
+        <div class="picture">🛣️</div>
+        <span class="tag">منتج جديد</span>
+        <h3>مجموعة الطرق السعودية</h3>
+        <p>مجموعة موديلات طرق احترافية لمشاريع Roblox، بتصاميم متنوعة تساعدك على بناء شوارع ومدن متكاملة.</p>
+        <span class="price">سيُعلن السعر قريباً</span>
+        <br>
+        <a class="product-link" href="#roads">عرض تفاصيل المنتج ←</a>
+      </div>
+
+      <div class="product">
+        <div class="picture">🚦</div>
+        <h3>إضافات الطرق</h3>
+        <p>إشارات مرور ومواقف ولوحات وتجهيزات شوارع.</p>
         <span class="price">قريباً</span>
       </div>
+
       <div class="product">
         <div class="picture">🚗</div>
         <h3>مركبات</h3>
-        <p>موديلات مركبات متنوعة.</p>
+        <p>موديلات مركبات متنوعة لمشاريع Roblox.</p>
         <span class="price">قريباً</span>
       </div>
+
       <div class="product">
         <div class="picture">⚙️</div>
-        <h3>أنظمة وسكربتات</h3>
+        <h3>سكربتات وأنظمة</h3>
         <p>أنظمة تساعدك على تطوير لعبتك.</p>
         <span class="price">قريباً</span>
       </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="roads">
+    <h2>مجموعة الطرق السعودية</h2>
+    <div class="details">
+      <span class="tag">قسم الطرق</span>
+      <h3>طوّر مدينتك مع مجموعة طرق بِناء</h3>
+      <p>
+        مجموعة أصول طرق مصممة لمطوري Roblox،
+        لتساعدك على إنشاء شوارع وبيئات مدن منظمة واحترافية.
+      </p>
+      <p><strong>صيغة الملفات:</strong> RBXM</p>
+      <p><strong>السعر:</strong> سيُعلن لاحقاً.</p>
+      <p><strong>حالة المنتج:</strong> صفحة المنتج قيد التجهيز.</p>
     </div>
   </section>
 
@@ -131,5 +195,6 @@
   <footer>
     جميع الحقوق محفوظة © بِناء 2026
   </footer>
+
 </body>
 </html>
