@@ -7,28 +7,13 @@
   <meta name="theme-color" content="#0c1511">
   <meta name="description" content="بِناء، متجر متخصص في أصول وموديلات Roblox الاحترافية.">
   <title>بِناء | متجر أصول Roblox</title>
-.products-message {
-  grid-column: 1 / -1;
-  color: #aebdb3;
-  text-align: center;
-  padding: 35px 10px;
-  line-height: 2;
-}
 
-.product .picture {
-  overflow: hidden;
-}
-
-.product .picture img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.product .price {
-  display: inline-block;
-  margin-top: 10px;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html { scroll-behavior: smooth; }
 
@@ -127,6 +112,7 @@
       border-radius: 14px;
       padding: 22px;
       transition: .2s;
+      min-width: 0;
     }
 
     .product:hover {
@@ -142,6 +128,13 @@
       place-items: center;
       font-size: 50px;
       margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .product h3 { margin-bottom: 8px; }
@@ -156,16 +149,9 @@
     .price {
       color: #65d18e;
       font-weight: bold;
-    }
-
-    .product-link {
       display: inline-block;
-      margin-top: 16px;
-      color: #65d18e;
-      text-decoration: none;
+      margin-top: 10px;
     }
-
-    .product-link:hover { text-decoration: underline; }
 
     .tag {
       display: inline-block;
@@ -175,6 +161,14 @@
       border-radius: 20px;
       font-size: 12px;
       margin-bottom: 12px;
+    }
+
+    .products-message {
+      grid-column: 1 / -1;
+      color: #aebdb3;
+      text-align: center;
+      padding: 35px 10px;
+      line-height: 2;
     }
 
     .about-box {
@@ -284,111 +278,8 @@
       اكتشف مجموعتنا من الأصول والموديلات الاحترافية.
     </p>
 
-<div class="products" id="products-list">
-  <p class="products-message">جاري تحميل المنتجات...</p>
-</div>
-
-      <!-- الطرق -->
-      <div class="product">
-        <div class="picture">🛣️</div>
-        <span class="tag">منتج جديد</span>
-
-        <h3>مجموعة الطرق السعودية</h3>
-
-        <p>
-          مجموعة طرق احترافية لمشاريع Roblox،
-          بتصاميم متنوعة لبناء الشوارع والمدن.
-        </p>
-
-        <span class="price">سيُعلن السعر قريباً</span>
-
-        <br>
-
-        <a class="product-link" href="product-roads.html">
-          عرض تفاصيل المنتج ←
-        </a>
-      </div>
-
-      <!-- إضافات الطرق -->
-      <a class="product-link" href="product-road-addons.html">عرض تفاصيل المنتج ←</a>
-      <div class="product">
-        <div class="picture">🚦</div>
-
-        <h3>إضافات الطرق</h3>
-
-        <p>
-          إشارات مرور ومواقف ولوحات إرشادية
-          وتجهيزات احترافية للشوارع.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
-      <!-- المركبات -->
-      <div class="product">
-        <div class="picture">🚗</div>
-
-        <h3>المركبات</h3>
-
-        <p>
-          موديلات مركبات متنوعة لمشاريع Roblox.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
-      <!-- المباني -->
-      <div class="product">
-        <div class="picture">🏙️</div>
-
-        <h3>البيوت والمباني</h3>
-
-        <p>
-          مبانٍ وبيوت وأصول جاهزة لتطوير عالمك.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
-      <!-- المحلات -->
-      <div class="product">
-        <div class="picture">🏪</div>
-
-        <h3>المحلات</h3>
-
-        <p>
-          موديلات محلات تجارية لمختلف المشاريع.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
-      <!-- السكربتات -->
-      <div class="product">
-        <div class="picture">⚙️</div>
-
-        <h3>السكربتات</h3>
-
-        <p>
-          أنظمة وأكواد تساعدك على تطوير ألعابك.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
-      <!-- الإضافات -->
-      <div class="product">
-        <div class="picture">🧩</div>
-
-        <h3>الإضافات</h3>
-
-        <p>
-          أدوات ومكونات إضافية لمشاريع Roblox.
-        </p>
-
-        <span class="price">قريباً</span>
-      </div>
-
+    <div class="products" id="products-list">
+      <p class="products-message">جاري تحميل المنتجات...</p>
     </div>
   </section>
 
@@ -430,6 +321,100 @@
       <a href="request.html">طلب خاص</a>
     </div>
   </footer>
+
+  <!-- ربط المنتجات مع Supabase -->
+  <script type="module">
+    import { supabase } from './supabase.js';
+
+    const productsList = document.getElementById('products-list');
+
+    async function loadProducts() {
+      productsList.textContent = 'جاري تحميل المنتجات...';
+
+      const { data, error } = await supabase
+        .from('products')
+        .select('id, name, description, price, image_url')
+        .eq('is_active', true);
+
+      if (error) {
+        console.error('Products error:', error);
+
+        productsList.textContent =
+          'تعذر تحميل المنتجات. حاول تحديث الصفحة.';
+
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        productsList.textContent =
+          'لا توجد منتجات متاحة حالياً. ترقبوا منتجاتنا قريباً!';
+
+        return;
+      }
+
+      productsList.replaceChildren();
+
+      data.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product';
+
+        const picture = document.createElement('div');
+        picture.className = 'picture';
+
+        if (product.image_url) {
+          const img = document.createElement('img');
+
+          img.src = product.image_url;
+          img.alt = product.name || 'صورة المنتج';
+          img.loading = 'lazy';
+
+          img.onerror = () => {
+            picture.replaceChildren();
+            picture.textContent = '📦';
+          };
+
+          picture.appendChild(img);
+        } else {
+          picture.textContent = '📦';
+        }
+
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = 'متاح';
+
+        const title = document.createElement('h3');
+        title.textContent = product.name || 'منتج جديد';
+
+        const description = document.createElement('p');
+        description.textContent =
+          product.description || 'لا يوجد وصف لهذا المنتج حالياً.';
+
+        const price = document.createElement('span');
+        price.className = 'price';
+
+        const amount = Number(product.price);
+
+        price.textContent =
+          product.price !== null &&
+          product.price !== '' &&
+          Number.isFinite(amount)
+            ? `${amount.toLocaleString('ar-SA')} ر.س`
+            : 'السعر غير محدد';
+
+        card.append(
+          picture,
+          tag,
+          title,
+          description,
+          price
+        );
+
+        productsList.appendChild(card);
+      });
+    }
+
+    loadProducts();
+  </script>
 
 </body>
 </html>
