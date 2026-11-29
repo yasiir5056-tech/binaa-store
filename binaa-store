@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بِناء | متجر أصول Roblox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0c1511;
+      color: #f5f7f5;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    header {
+      height: 78px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #26362e;
+    }
+    .logo { font-size: 29px; font-weight: bold; color: #55bd80; }
+    nav { display: flex; gap: 25px; }
+    nav a { color: #d6e0d9; text-decoration: none; }
+    .hero {
+      padding: 100px 8%;
+      text-align: center;
+      background: radial-gradient(ellipse at top, #204b35, #0c1511 70%);
+    }
+    .hero h1 { font-size: clamp(35px, 6vw, 65px); margin-bottom: 20px; }
+    .hero h1 span { color: #55bd80; }
+    .hero p { color: #bdc9c0; line-height: 2; margin-bottom: 30px; }
+    .btn {
+      display: inline-block;
+      background: #287c4b;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+    .section { padding: 65px 8%; }
+    .section h2 { font-size: 30px; margin-bottom: 30px; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 20px;
+    }
+    .product {
+      background: #16231b;
+      border: 1px solid #2b4032;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .product .picture {
+      height: 145px;
+      background: #263e30;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      margin-bottom: 18px;
+    }
+    .product p { color: #aebdb3; margin: 12px 0; line-height: 1.8; }
+    .price { color: #65d18e; font-weight: bold; }
+    footer {
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid #26362e;
+      color: #9aaba0;
+    }
+    @media(max-width:600px) {
+      header { padding: 0 5%; }
+      nav { gap: 10px; font-size: 12px; }
+      .hero { padding: 75px 5%; }
+      .section { padding: 45px 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">بِناء.</div>
+    <nav>
+      <a href="#">الرئيسية</a>
+      <a href="#store">المتجر</a>
+      <a href="#about">من نحن</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ابنِ عالمك مع <span>بِناء</span></h1>
+    <p>
+      وجهتك لشراء أفضل موديلات وأصول Roblox.
+      <br>أصول احترافية تساعدك على صناعة ألعاب مميزة.
+    </p>
+    <a class="btn" href="#store">تصفح المتجر</a>
+  </section>
+
+  <section class="section" id="store">
+    <h2>منتجاتنا</h2>
+    <div class="products">
+      <div class="product">
+        <div class="picture">🏙️</div>
+        <h3>بيئات ومباني</h3>
+        <p>أصول جاهزة لمشاريع Roblox.</p>
+        <span class="price">قريباً</span>
+      </div>
+      <div class="product">
+        <div class="picture">🚗</div>
+        <h3>مركبات</h3>
+        <p>موديلات مركبات متنوعة.</p>
+        <span class="price">قريباً</span>
+      </div>
+      <div class="product">
+        <div class="picture">⚙️</div>
+        <h3>أنظمة وسكربتات</h3>
+        <p>أنظمة تساعدك على تطوير لعبتك.</p>
+        <span class="price">قريباً</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>عن بِناء</h2>
+    <p style="color:#bdc9c0;line-height:2">
+      بِناء منصة متخصصة في توفير أصول وموديلات Roblox
+      للمطورين وصناع الألعاب.
+    </p>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة © بِناء 2026
+  </footer>
+</body>
+</html>
