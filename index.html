@@ -4,15 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1511">
+  <meta name="description" content="بِناء، متجر متخصص في أصول وموديلات Roblox الاحترافية.">
   <title>بِناء | متجر أصول Roblox</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html { scroll-behavior: smooth; }
+
     body {
       background: #0c1511;
       color: #f5f7f5;
       font-family: Tahoma, Arial, sans-serif;
     }
+
     header {
       min-height: 78px;
       padding: 15px 8%;
@@ -21,19 +31,49 @@
       justify-content: space-between;
       gap: 20px;
       border-bottom: 1px solid #26362e;
+      background: #0c1511;
     }
-    .logo { font-size: 29px; font-weight: bold; color: #55bd80; }
-    nav { display: flex; gap: 25px; flex-wrap: wrap; }
-    nav a { color: #d6e0d9; text-decoration: none; }
+
+    .logo {
+      font-size: 29px;
+      font-weight: bold;
+      color: #55bd80;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #d6e0d9;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
     nav a:hover { color: #65d18e; }
+
     .hero {
-      padding: 100px 8%;
+      padding: 110px 8%;
       text-align: center;
       background: radial-gradient(ellipse at top, #204b35, #0c1511 70%);
     }
-    .hero h1 { font-size: clamp(35px, 6vw, 65px); margin-bottom: 20px; }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 65px);
+      margin-bottom: 20px;
+    }
+
     .hero h1 span { color: #55bd80; }
-    .hero p { color: #bdc9c0; line-height: 2; margin-bottom: 30px; }
+
+    .hero p {
+      color: #bdc9c0;
+      line-height: 2;
+      margin-bottom: 30px;
+    }
+
     .btn {
       display: inline-block;
       background: #287c4b;
@@ -43,14 +83,29 @@
       text-decoration: none;
       transition: .2s;
     }
+
     .btn:hover { background: #35945d; }
-    .section { padding: 65px 8%; }
-    .section h2 { font-size: 30px; margin-bottom: 30px; }
+
+    .section { padding: 70px 8%; }
+
+    .section h2 {
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    .section-description {
+      color: #aebdb3;
+      line-height: 2;
+      margin-top: -18px;
+      margin-bottom: 28px;
+    }
+
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
+
     .product {
       background: #16231b;
       border: 1px solid #2b4032;
@@ -58,146 +113,304 @@
       padding: 22px;
       transition: .2s;
     }
+
     .product:hover {
       border-color: #55bd80;
       transform: translateY(-4px);
     }
-    .product .picture {
-      height: 145px;
+
+    .picture {
+      height: 150px;
       background: #263e30;
       border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 45px;
+      font-size: 50px;
       margin-bottom: 18px;
     }
-    .product p { color: #aebdb3; margin: 12px 0; line-height: 1.8; }
-    .price { color: #65d18e; font-weight: bold; }
+
+    .product h3 { margin-bottom: 8px; }
+
+    .product p {
+      color: #aebdb3;
+      margin: 12px 0;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .price {
+      color: #65d18e;
+      font-weight: bold;
+    }
+
     .product-link {
       display: inline-block;
       margin-top: 16px;
       color: #65d18e;
       text-decoration: none;
     }
+
     .product-link:hover { text-decoration: underline; }
+
     .tag {
       display: inline-block;
       color: #65d18e;
       background: #203d2c;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 20px;
       font-size: 12px;
       margin-bottom: 12px;
     }
-    .details {
-      background: #142019;
+
+    .about-box {
+      background: #16231b;
       border: 1px solid #2b4032;
       border-radius: 14px;
       padding: 28px;
-      line-height: 2;
+      color: #bdc9c0;
+      line-height: 2.2;
     }
-    .details p { color: #bdc9c0; margin: 12px 0; }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .quick-links a {
+      display: block;
+      background: #16231b;
+      border: 1px solid #2b4032;
+      padding: 18px;
+      border-radius: 12px;
+      color: #65d18e;
+      text-decoration: none;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .quick-links a:hover {
+      border-color: #55bd80;
+      background: #1c3023;
+    }
+
     footer {
-      padding: 30px;
+      padding: 30px 8%;
       text-align: center;
       border-top: 1px solid #26362e;
       color: #9aaba0;
+      line-height: 2;
     }
-    @media(max-width:600px) {
-      header { padding: 18px 5%; flex-direction: column; }
-      nav { gap: 15px; font-size: 13px; justify-content: center; }
+
+    footer a {
+      color: #65d18e;
+      text-decoration: none;
+      margin: 0 7px;
+      font-size: 13px;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        padding: 18px 5%;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      nav a { font-size: 12px; }
+
       .hero { padding: 75px 5%; }
+
       .section { padding: 45px 5%; }
+
+      .section h2 { font-size: 25px; }
     }
   </style>
 </head>
+
 <body>
 
+  <!-- القائمة الرئيسية -->
   <header>
     <div class="logo">بِناء.</div>
-<nav>
-  <a href="index.html">الرئيسية</a>
-  <a href="#store">المتجر</a>
-  <a href="#about">من نحن</a>
-  <a href="rules.html">القوانين</a>
-  <a href="privacy.html">الخصوصية</a>
-  <a href="contact.html">تواصل معنا</a>
-  <a href="request.html">طلب خاص</a>
-</nav>
+
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="#store">المتجر</a>
+      <a href="#about">من نحن</a>
+      <a href="rules.html">القوانين</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="request.html">طلب خاص</a>
+    </nav>
   </header>
 
+  <!-- الواجهة الرئيسية -->
   <section class="hero">
     <h1>ابنِ عالمك مع <span>بِناء</span></h1>
+
     <p>
       وجهتك لشراء أفضل موديلات وأصول Roblox.
-      <br>أصول احترافية تساعدك على صناعة ألعاب مميزة.
+      <br>
+      أصول احترافية تساعدك على صناعة ألعاب مميزة.
     </p>
+
     <a class="btn" href="#store">تصفح المتجر</a>
   </section>
 
+  <!-- المنتجات -->
   <section class="section" id="store">
     <h2>منتجاتنا</h2>
+
+    <p class="section-description">
+      اكتشف مجموعتنا من الأصول والموديلات الاحترافية.
+    </p>
+
     <div class="products">
 
+      <!-- الطرق -->
       <div class="product">
         <div class="picture">🛣️</div>
         <span class="tag">منتج جديد</span>
+
         <h3>مجموعة الطرق السعودية</h3>
-        <p>مجموعة موديلات طرق احترافية لمشاريع Roblox، بتصاميم متنوعة تساعدك على بناء شوارع ومدن متكاملة.</p>
+
+        <p>
+          مجموعة طرق احترافية لمشاريع Roblox،
+          بتصاميم متنوعة لبناء الشوارع والمدن.
+        </p>
+
         <span class="price">سيُعلن السعر قريباً</span>
+
         <br>
-        <a class="product-link" href="#roads">عرض تفاصيل المنتج ←</a>
+
+        <a class="product-link" href="product-roads.html">
+          عرض تفاصيل المنتج ←
+        </a>
       </div>
 
+      <!-- إضافات الطرق -->
       <div class="product">
         <div class="picture">🚦</div>
+
         <h3>إضافات الطرق</h3>
-        <p>إشارات مرور ومواقف ولوحات وتجهيزات شوارع.</p>
+
+        <p>
+          إشارات مرور ومواقف ولوحات إرشادية
+          وتجهيزات احترافية للشوارع.
+        </p>
+
         <span class="price">قريباً</span>
       </div>
 
+      <!-- المركبات -->
       <div class="product">
         <div class="picture">🚗</div>
-        <h3>مركبات</h3>
-        <p>موديلات مركبات متنوعة لمشاريع Roblox.</p>
+
+        <h3>المركبات</h3>
+
+        <p>
+          موديلات مركبات متنوعة لمشاريع Roblox.
+        </p>
+
         <span class="price">قريباً</span>
       </div>
 
+      <!-- المباني -->
+      <div class="product">
+        <div class="picture">🏙️</div>
+
+        <h3>البيوت والمباني</h3>
+
+        <p>
+          مبانٍ وبيوت وأصول جاهزة لتطوير عالمك.
+        </p>
+
+        <span class="price">قريباً</span>
+      </div>
+
+      <!-- المحلات -->
+      <div class="product">
+        <div class="picture">🏪</div>
+
+        <h3>المحلات</h3>
+
+        <p>
+          موديلات محلات تجارية لمختلف المشاريع.
+        </p>
+
+        <span class="price">قريباً</span>
+      </div>
+
+      <!-- السكربتات -->
       <div class="product">
         <div class="picture">⚙️</div>
-        <h3>سكربتات وأنظمة</h3>
-        <p>أنظمة تساعدك على تطوير لعبتك.</p>
+
+        <h3>السكربتات</h3>
+
+        <p>
+          أنظمة وأكواد تساعدك على تطوير ألعابك.
+        </p>
+
+        <span class="price">قريباً</span>
+      </div>
+
+      <!-- الإضافات -->
+      <div class="product">
+        <div class="picture">🧩</div>
+
+        <h3>الإضافات</h3>
+
+        <p>
+          أدوات ومكونات إضافية لمشاريع Roblox.
+        </p>
+
         <span class="price">قريباً</span>
       </div>
 
     </div>
   </section>
 
-  <section class="section" id="roads">
-    <h2>مجموعة الطرق السعودية</h2>
-    <div class="details">
-      <span class="tag">قسم الطرق</span>
-      <h3>طوّر مدينتك مع مجموعة طرق بِناء</h3>
-      <p>
-        مجموعة أصول طرق مصممة لمطوري Roblox،
-        لتساعدك على إنشاء شوارع وبيئات مدن منظمة واحترافية.
-      </p>
-      <p><strong>صيغة الملفات:</strong> RBXM</p>
-      <p><strong>السعر:</strong> سيُعلن لاحقاً.</p>
-      <p><strong>حالة المنتج:</strong> صفحة المنتج قيد التجهيز.</p>
+  <!-- عن بِناء -->
+  <section class="section" id="about">
+    <h2>عن بِناء</h2>
+
+    <div class="about-box">
+      بِناء منصة متخصصة في توفير أصول وموديلات Roblox
+      للمطورين وصناع الألعاب.
+
+      <br>
+
+      هدفنا تقديم منتجات احترافية تساعد المطورين
+      على بناء مشاريع مميزة وتوفير الوقت والجهد.
     </div>
   </section>
 
-  <section class="section" id="about">
-    <h2>عن بِناء</h2>
-    <p style="color:#bdc9c0;line-height:2">
-      بِناء منصة متخصصة في توفير أصول وموديلات Roblox
-      للمطورين وصناع الألعاب.
-    </p>
+  <!-- روابط الخدمات -->
+  <section class="section">
+    <h2>خدمات ومعلومات المتجر</h2>
+
+    <div class="quick-links">
+      <a href="request.html">طلب تصميم خاص</a>
+      <a href="contact.html">الدعم والتواصل</a>
+      <a href="rules.html">قوانين المتجر</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+    </div>
   </section>
 
+  <!-- التذييل -->
   <footer>
-    جميع الحقوق محفوظة © بِناء 2026
+    <p>جميع الحقوق محفوظة © بِناء 2026</p>
+
+    <div>
+      <a href="rules.html">القوانين</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="contact.html">التواصل</a>
+      <a href="request.html">طلب خاص</a>
+    </div>
   </footer>
 
 </body>
